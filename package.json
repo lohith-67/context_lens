@@ -1,0 +1,37 @@
+{
+  "name": "contextpack",
+  "version": "0.1.0",
+  "description": "Generate AI-ready context files from any codebase",
+  "type": "module",
+  "bin": {
+    "contextpack": "./dist/cli.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/cli.ts",
+    "start": "node dist/cli.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["ai", "context", "codebase", "cli", "llm", "developer-tools"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "commander": "^12.1.0",
+    "ignore": "^7.0.3",
+    "js-tiktoken": "^1.0.18",
+    "js-yaml": "^4.1.0",
+    "ora": "^8.1.1",
+    "simple-git": "^3.27.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
