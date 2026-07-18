@@ -8,12 +8,23 @@
 
 Instead of blindly copying files, ContextPack understands your project. It detects your stack, reads your `.gitignore`, analyzes your Git history, and prioritizes the most important files (like entry points, configs, and frequently edited files) while leaving behind the noise.
 
+<!-- 🎬 DEMO: Replace this line with a GIF of `npx contextpack generate` running -->
+<!-- ![ContextPack demo](./docs/demo.gif) -->
+
+---
+
+## 🤔 Why ContextPack?
+
+Every time you open a new AI coding session — ChatGPT, Claude, Cursor, Copilot — you start from zero. You re-explain your project's structure, conventions, and recent changes, over and over, burning time and tokens on setup instead of actual work.
+
+ContextPack fixes this with one command: it scans your repo and generates a clean, prioritized context file you can paste into any AI tool, so the AI understands your codebase before you've typed a single question.
+
 ## ✨ Features
 
 - **🧠 Token-Aware Budgeting**: Set a hard limit on tokens (e.g., `128000` for GPT-4). ContextPack fits the most critical parts of your app first, dropping low-priority files to stay within the limit.
 - **🔍 Smart Prioritization**: Entry points (`main.ts`, `app.tsx`), configuration files, and `package.json` are prioritized over tests, lockfiles, and deep utilities.
 - **🌳 Git History Integration**: ContextPack checks your git history to find out which files change most frequently and bumps their priority. It automatically ignores noisy commits (like dependency bumps or merges).
-- **🛠️ Zero-Config Framework Detection**: Automatically detects 30+ frameworks and languages (Next.js, React, Django, Rust, Go, FastAPI, etc.) and shapes the output accordingly.
+- **🛠️ Zero-Config Framework Detection**: Automatically detects 30+ frameworks and languages (Next.js, React, Django, Rust, Go, FastAPI, etc.) and shapes the output accordingly. See [supported frameworks](#-supported-frameworks).
 - **⚡ Blazing Fast**: Fully local. No API calls. Ignores binaries, respects `.gitignore`, and handles huge monorepos with ease.
 
 ---
@@ -61,6 +72,45 @@ Working with an LLM and want your context file to stay up to date? Run the watch
 contextpack watch
 ```
 
+### Sample Output
+
+<details>
+<summary>Click to see a trimmed example of a generated <code>contextpack-output.md</code></summary>
+
+```markdown
+# Project Context: my-app
+
+**Stack**: TypeScript, Next.js, TailwindCSS
+**Entry point**: src/app/page.tsx
+**Last analyzed commit**: a3f9c2e — "Add user auth flow"
+
+## Structure
+src/
+├── app/
+│   ├── page.tsx        (entry point)
+│   ├── layout.tsx
+│   └── api/auth/route.ts   (frequently modified — 14 commits)
+├── components/
+│   └── Navbar.tsx
+└── lib/
+    └── db.ts
+
+## Key Files
+
+### src/app/page.tsx
+Main landing page. Renders the Navbar and handles initial auth redirect.
+
+### src/app/api/auth/route.ts
+Auth API route. Frequently modified — likely core business logic.
+Recent related commits:
+- "Add user auth flow"
+- "Fix session refresh bug"
+
+...
+```
+
+</details>
+
 ## ⚙️ Configuration
 
 ContextPack works beautifully out of the box, but you can customize it by running:
@@ -102,13 +152,33 @@ When you have a massive codebase but a limited token window, not all files are c
 
 ContextPack starts filling the token budget from the top of this list and works its way down.
 
+## 🧩 Supported Frameworks
+
+ContextPack auto-detects and shapes output for 30+ stacks, including:
+
+**JS/TS**: Next.js, React, Vue, Svelte, Nuxt, Remix, Express, NestJS
+**Python**: Django, FastAPI, Flask
+**Other**: Rust (Cargo), Go, Ruby on Rails, Java (Maven/Gradle)
+
+Missing your stack? [Open an issue](../../issues) or submit a detector — see Contributing below.
+
 ## 🔒 Privacy
 
 ContextPack runs **100% locally**. It never sends your code to any external servers, APIs, or telemetry services. Your code stays on your machine.
 
+## 🗺️ Roadmap
+
+- [ ] Multi-tool export formats (Cursor `.cursorrules`, Claude Projects, Copilot workspace context)
+- [ ] Context diffing — regenerate only what changed since your last AI session
+- [ ] Code quality / risk flags (hallucinated imports, vulnerable dependencies)
+- [ ] VS Code extension for one-click regeneration
+- [ ] Plugin system for community-contributed framework detectors
+
+Have a feature request? [Open an issue](../../issues) — happy to discuss.
+
 ## 🤝 Contributing
 
-Contributions are welcome! Feel free to open an issue or submit a pull request if you want to add support for a new framework, language, or improve the token allocator.
+Contributions are genuinely welcome, whether it's a new framework detector, a bug fix, or an improvement to the token allocator. Open an issue to discuss a change, or jump straight to a pull request for small fixes. First-time contributors are very welcome — this project is early enough that most areas of the codebase could use another pair of eyes.
 
 ## 📄 License
 
